@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Avengers: Incursion Run</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">DOOMSDAY <span>WARRIOR</span></div>
+            <nav class="main-nav">
+                <a href="#arena">Play</a>
+                <a href="#briefing">Mission</a>
+                <a href="#controls">Controls</a>
+            </nav>
+            <button type="button" id="headerPlayBtn" class="pill-btn" onclick="launchFromHeader()">Launch Run</button>
+        </div>
+    </header>
+
+    <div class="ticker-bar">
+        <div class="ticker-label">Latest Intel</div>
+        <div class="ticker-track">
+            <div class="ticker-content">
+                <span class="badge red">ALERT</span> Earth-616 incursion detected across the Quantum Rift
+                <span class="badge green">HAZARD</span> Dodge Doctor Doom's Latverian energy barriers and mines
+                <span class="badge purple">BOOST</span> Collect blue Arc Cores to repair Quinjet shields and multiply
+                score
+            </div>
+        </div>
+    </div>
+
+    <main id="arena" class="arena-section">
+        <div class="container">
+            <div class="game-shell">
+                <div class="hud">
+                    <div class="hud-item">UNIT: <span>QUINJET-616</span></div>
+                    <div class="hud-item">SCORE: <span id="score">0</span></div>
+                    <div class="hud-item">RIFT: <span id="speed">1.0x</span></div>
+                    <div class="hud-item">SHIELD: <span id="shield">100%</span></div>
+                    <div id="audioToggle" class="hud-item audio-btn" onclick="toggleMute()">AUDIO: <span
+                            id="audioState">ON</span></div>
+                </div>
+
+                <div class="canvas-wrap">
+                    <canvas id="gameCanvas" width="800" height="540"></canvas>
+
+                    <div id="overlay" class="overlay">
+                        <span class="badge green">EARTH-616 // INCURSION ALERT</span>
+                        <h1 id="title">AVENGERS: <span>INCURSION RUN</span></h1>
+                        <p id="subtitle">Steer with A/D or Arrow Keys to dodge Doom's barriers and grab Arc Cores.</p>
+                        <button type="button" id="startBtn" class="pill-btn large" onclick="startGame()">Launch
+                            Quinjet</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section id="briefing" class="cards-section">
+        <div class="container">
+            <div class="card-grid">
+                <article class="info-card">
+                    <span class="badge red">OBJECTIVE</span>
+                    <h3>Outrun The Collapse</h3>
+                    <p>The multiverse rift accelerates the longer you survive. Keep your Quinjet centered between lanes
+                        to react fast.</p>
+                </article>
+
+                <article class="info-card">
+                    <span class="badge green">THREATS</span>
+                    <h3>Latverian Defenses</h3>
+                    <p>Green energy walls block wide sections of the tunnel while Doom mines drift across lanes. Every
+                        hit drains 25% shield.</p>
+                </article>
+
+                <article id="controls" class="info-card">
+                    <span class="badge purple">CONTROLS</span>
+                    <h3>Flight Systems</h3>
+                    <p>Use A / D or Left / Right Arrows to steer, W / S or Up / Down to adjust depth, and press M
+                        anytime to mute audio.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="brand small">DOOMSDAY <span>WARRIOR</span></div>
+            <p class="disclaimer">
+                Fan-made tribute game built for learning and fun. Not affiliated with or endorsed by Marvel Studios,
+                Disney, or any film production—all characters and universe names belong to their respective owners.
+            </p>
+        </div>
+    </footer>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
